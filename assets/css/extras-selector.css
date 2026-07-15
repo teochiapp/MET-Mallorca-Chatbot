@@ -1,0 +1,219 @@
+/**
+ * Estilos para el selector de opciones extras
+ */
+
+.met-extras-form {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding: 10px;
+    background: var(--met-bg-light);
+    border-radius: 12px;
+    max-width: 100%;
+}
+
+.met-extra-item {
+    background: var(--met-bg);
+    border-radius: 10px;
+    padding: 8px 10px;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+    transition: all 0.2s ease;
+}
+
+.met-extra-item:hover {
+    box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+    transform: translateY(-1px);
+}
+
+.met-extra-header {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    margin-bottom: 6px;
+    flex-wrap: wrap;
+}
+
+.met-extra-icon {
+    font-size: 20px;
+    width: 26px;
+    text-align: center;
+}
+
+.met-extra-label {
+    flex: 1;
+    font-weight: 600;
+    color: var(--met-text);
+    font-size: 13px;
+}
+
+.met-extra-price {
+    font-size: 12px;
+    color: var(--met-secondary);
+    font-weight: 600;
+    padding: 3px 8px;
+    background: var(--met-bg-light);
+    border-radius: 20px;
+}
+
+.met-extras-free {
+    color: #27ae60;
+}
+
+.met-extra-counter {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+}
+
+.met-counter-btn {
+    width: 30px;
+    height: 30px;
+    border: 2px solid var(--met-secondary);
+    background: var(--met-bg);
+    color: var(--met-secondary);
+    border-radius: 50%;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.2s ease;
+    font-size: 14px;
+}
+
+.met-counter-btn:hover {
+    background: var(--met-secondary);
+    color: var(--met-bg);
+    transform: scale(1.1);
+}
+
+.met-counter-btn:active {
+    transform: scale(0.95);
+}
+
+.met-counter-btn i {
+    pointer-events: none;
+}
+
+.met-counter-input {
+    width: 52px;
+    height: 34px;
+    text-align: center;
+    font-size: 16px;
+    font-weight: 600;
+    border: 2px solid var(--met-border);
+    border-radius: 8px;
+    background: var(--met-bg-light);
+    color: var(--met-text);
+}
+
+.met-counter-input:focus {
+    outline: none;
+    border-color: var(--met-secondary);
+    background: var(--met-bg);
+}
+
+.met-extras-total {
+    margin-top: 10px;
+    padding: 10px;
+    background: var(--met-bg);
+    border: 1px solid var(--met-border);
+    border-radius: 12px;
+    text-align: center;
+    color: var(--met-text);
+    font-size: 18px;
+    box-shadow: 0 10px 25px var(--met-shadow);
+}
+
+.met-extras-total strong {
+    display: block;
+    color: var(--met-primary);
+}
+
+#met-extras-total-amount {
+    font-size: 20px;
+    font-weight: 700;
+    display: inline-block;
+    margin-left: 8px;
+}
+
+.met-extras-actions {
+    margin-top: 8px;
+    display: flex;
+    justify-content: center;
+}
+
+.met-extras-confirm {
+    background: linear-gradient(135deg, var(--met-primary) 0%, var(--met-secondary) 100%);
+    color: white;
+    border: none;
+    padding: 10px 24px;
+    border-radius: 25px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 15px rgba(102, 126, 234, 0.4);
+}
+
+.met-extras-confirm:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(102, 126, 234, 0.6);
+}
+
+.met-extras-confirm:active {
+    transform: translateY(0);
+}
+
+.met-extras-confirm i {
+    font-size: 16px;
+}
+
+/* Responsive */
+@media (max-width: 480px) {
+    .met-extras-form {
+        padding: 8px;
+        gap: 8px;
+    }
+    
+    .met-extra-item {
+        padding: 8px 10px;
+    }
+    
+    .met-extra-label {
+        font-size: 12px;
+    }
+    
+    .met-extra-price {
+        font-size: 11px;
+        padding: 2px 6px;
+    }
+    
+    .met-counter-btn {
+        width: 28px;
+        height: 28px;
+    }
+    
+    .met-counter-input {
+        width: 46px;
+        height: 32px;
+        font-size: 14px;
+    }
+    
+    .met-extras-total {
+        font-size: 14px;
+        padding: 10px;
+    }
+    
+    #met-extras-total-amount {
+        font-size: 18px;
+    }
+    
+    .met-extras-confirm {
+        padding: 9px 20px;
+        font-size: 13px;
+    }
+}
