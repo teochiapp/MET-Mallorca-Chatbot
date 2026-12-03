@@ -351,18 +351,42 @@ class MET_Pricing_Engine {
         $passengers = isset($booking_data['passengers']) ? intval($booking_data['passengers']) : 1;
         
         // 1. Intentar obtener precio desde CSV por ubicación
-        // Si el destino es el aeropuerto (viaje de vuelta), usar el origen como ubicación de referencia,
-        // ya que el precio es el mismo en ambas direcciones.
-        $origin      = isset($booking_data['origin'])      ? $booking_data['origin']      : '';
-        $destination = isset($booking_data['destination']) ? $booking_data['destination'] : '';
+        $origin      = isset($booking_data['origin'])      ? trim((string) $booking_data['origin'])      : '';
+        $destination = isset($booking_data['destination']) ? trim((string) $booking_data['destination']) : '';
 
-        if ($this->is_airport($destination) && !$this->is_airport($origin)) {
+        // Limpiar para asegurar que no hay espacios en blanco raros que rompan strpos
+        $origin_clean = strtolower($origin);
+        $dest_clean = strtolower($destination);
+
+        $is_origin_airport = (strpos($origin_clean, 'airport') !== false || strpos($origin_clean, 'aeropuerto') !== false || strpos($origin_clean, 'pmi') !== false);
+        $is_dest_airport = (strpos($dest_clean, 'airport') !== false || strpos($dest_clean, 'aeropuerto') !== false || strpos($dest_clean, 'pmi') !== false);
+
+        file_put_contents(MET_CHATBOT_PLUGIN_DIR . 'debug_pricing.txt', "Origin: {$origin}, Dest: {$destination}, isOrigAir: " . ($is_origin_airport ? '1' : '0') . ", isDestAir: " . ($is_dest_airport ? '1' : '0') . "\n", FILE_APPEND);
+
+        // Si el destino es aeropuerto y el origen no, usamos el origen (Hotel -> Aeropuerto)
+        if ($is_dest_airport && !$is_origin_airport) {
             $location = $origin;
-        } else {
+        } 
+        // Si el origen es aeropuerto y el destino no, usamos el destino (Aeropuerto -> Hotel)
+        elseif ($is_origin_airport && !$is_dest_airport) {
+            $location = $destination;
+        } 
+        // Si ambos o ninguno son aeropuerto, probamos con el destino primero, si no el origen
+        else {
             $location = $destination;
         }
 
         $location_price = $this->get_location_price($location, $passengers);
+        
+        // Si no encontró precio, intentar con el otro punto por si acaso
+        if ($location_price === null) {
+            $alt_location = ($location === $destination) ? $origin : $destination;
+            $alt_price = $this->get_location_price($alt_location, $passengers);
+            if ($alt_price !== null) {
+                $location = $alt_location;
+                $location_price = $alt_price;
+            }
+        }
         
         if ($location_price !== null) {
             // Usar precio de la tabla CSV

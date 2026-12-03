@@ -99,8 +99,9 @@
                 // Date step
                 'date_title': '¿Qué día necesitas el traslado?',
                 'date_format': 'Escribe la fecha en formato <strong>DD/MM/YYYY</strong>',
-                'date_example': 'Ejemplo: 25/12/2025',
+                'date_example': 'Ejemplo: 20/12/2026',
                 'date_error_retry': 'Por favor, intenta de nuevo:',
+                'date_error_holiday': '❌ No realizamos reservas en días festivos (01/01, 06/01, 01/05, 15/08, 12/10, 08/12, 25/12 y 26/12). Por favor, selecciona otra fecha.',
                 
                 // Time step
                 'time_title': '¿A qué hora necesitas el traslado?',
@@ -296,8 +297,9 @@
                 // Date step
                 'date_title': 'What day do you need the transfer?',
                 'date_format': 'Enter the date in <strong>DD/MM/YYYY</strong> format',
-                'date_example': 'Example: 25/12/2025',
+                'date_example': 'Example: 20/12/2026',
                 'date_error_retry': 'Please try again:',
+                'date_error_holiday': '❌ Bookings are not available on public holidays (01/01, 06/01, 01/05, 15/08, 12/10, 08/12, 25/12 and 26/12). Please select another date.',
                 
                 // Time step
                 'time_title': 'What time do you need the transfer?',
@@ -493,8 +495,9 @@
                 // Date step
                 'date_title': 'An welchem Tag benötigen Sie den Transfer?',
                 'date_format': 'Geben Sie das Datum im Format <strong>TT/MM/JJJJ</strong> ein',
-                'date_example': 'Beispiel: 25/12/2025',
+                'date_example': 'Beispiel: 20/12/2026',
                 'date_error_retry': 'Bitte versuchen Sie es erneut:',
+                'date_error_holiday': '❌ An Feiertagen (01.01., 06.01., 01.05., 15.08., 12.10., 08.12., 25.12. und 26.12.) sind keine Buchungen möglich. Bitte wählen Sie ein anderes Datum.',
                 
                 // Time step
                 'time_title': 'Um welche Uhrzeit benötigen Sie den Transfer?',

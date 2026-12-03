@@ -266,7 +266,7 @@ class MET_Conversation_Controller {
             'welcome' => 'Selecciona el tipo de traslado que necesitas.',
             'origin' => 'Indica desde dónde te recogemos.',
             'destination' => 'Indica tu destino.',
-            'date' => 'Escribe la fecha en formato DD/MM/YYYY (ej: 25/12/2025)',
+            'date' => 'Escribe la fecha en formato DD/MM/YYYY (ej: 20/12/2026)',
             'time' => 'Escribe la hora en formato HH:MM (ej: 14:30)',
             'passengers' => 'Indica cuántas personas viajan (número)',
             'summary' => 'Revisa los datos y confirma para continuar.'

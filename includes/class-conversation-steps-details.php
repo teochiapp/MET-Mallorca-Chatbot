@@ -80,6 +80,24 @@ class MET_Conversation_Steps_Details {
         $data['time'] = $validation['time'];
         $data['datetime'] = $data['date'] . ' - ' . $data['time'];
         
+        // Verificar regla de 24 horas exactas para la fecha y hora
+        $selected_datetime = DateTime::createFromFormat('d/m/Y H:i', $data['date'] . ' ' . $data['time']);
+        $min_allowed = new DateTime();
+        $min_allowed->modify('+24 hours');
+        
+        if ($selected_datetime < $min_allowed) {
+            $error_msg = MET_Translations::t('time_error_24h');
+            return array(
+                'message' => $error_msg . '<br><br>' . MET_Translations::t('time_error_retry'),
+                'nextStep' => 'time',
+                'options' => array(),
+                'data' => $data,
+                'inputType' => 'time_searcher',
+                'showBackButton' => true,
+                'placeholder' => 'Buscar horario (ej: 14:30)'
+            );
+        }
+        
         // Continuar a pasajeros
         return array(
             'message' => '👥 <strong>' . MET_Translations::t('passengers_title') . '</strong><br><br>' .

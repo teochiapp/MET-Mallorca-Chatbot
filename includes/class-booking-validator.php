@@ -20,7 +20,7 @@ class MET_Booking_Validator {
         if (!preg_match('/^(\d{1,2})\/(\d{1,2})\/(\d{4})$/', $date_string, $matches)) {
             return array(
                 'valid' => false,
-                'error' => '❌ Formato de fecha incorrecto. Usa DD/MM/YYYY (ej: 25/12/2025)'
+                'error' => '❌ Formato de fecha incorrecto. Usa DD/MM/YYYY (ej: 20/12/2026)'
             );
         }
         
@@ -49,6 +49,35 @@ class MET_Booking_Validator {
             );
         }
         
+        // Verificar días festivos deshabilitados cada año
+        $day_month = sprintf('%02d/%02d', $day, $month);
+        $disabled_holidays = array('01/01', '06/01', '01/05', '15/08', '12/10', '08/12', '25/12', '26/12');
+        if (in_array($day_month, $disabled_holidays, true)) {
+            $error_msg = class_exists('MET_Translations')
+                ? MET_Translations::t('date_error_holiday')
+                : '❌ No realizamos reservas en días festivos (01/01, 06/01, 01/05, 15/08, 12/10, 08/12, 25/12 y 26/12). Por favor, selecciona otra fecha.';
+            return array(
+                'valid' => false,
+                'error' => $error_msg
+            );
+        }
+        
+        // Verificar regla de 24 horas de antelación para la fecha
+        $now = new DateTime();
+        $min_allowed = clone $now;
+        $min_allowed->modify('+24 hours');
+        
+        $end_of_selected_day = clone $date;
+        $end_of_selected_day->setTime(23, 59, 59);
+        
+        if ($end_of_selected_day < $min_allowed) {
+            $error_msg = class_exists('MET_Translations') ? MET_Translations::t('date_error_24h_today') : '❌ Las reservas deben hacerse con al menos 24 horas de antelación. No se puede reservar para hoy.';
+            return array(
+                'valid' => false,
+                'error' => $error_msg
+            );
+        }
+        
         // Verificar que no sea más de 1 año en el futuro
         $max_date = clone $today;
         $max_date->modify('+1 year');
@@ -62,7 +91,7 @@ class MET_Booking_Validator {
         
         return array(
             'valid' => true,
-            'date' => $date_string,
+            'date' => $date->format('d/m/Y'),
             'formatted' => $date->format('d/m/Y')
         );
     }
@@ -129,7 +158,7 @@ class MET_Booking_Validator {
         if (count($parts) < 2) {
             return array(
                 'valid' => false,
-                'error' => '❌ Formato incorrecto. Usa: DD/MM/YYYY - HH:MM<br>Ejemplo: 25/12/2025 - 14:30'
+                'error' => '❌ Formato incorrecto. Usa: DD/MM/YYYY - HH:MM<br>Ejemplo: 20/12/2026 - 14:30'
             );
         }
         
@@ -150,6 +179,19 @@ class MET_Booking_Validator {
         
         // Combinar
         $datetime_formatted = $date_validation['formatted'] . ' - ' . $time_validation['time'];
+        
+        // Verificar regla de 24 horas exactas para la fecha y hora
+        $selected_datetime = DateTime::createFromFormat('d/m/Y H:i', $date_validation['date'] . ' ' . $time_validation['time']);
+        $min_allowed = new DateTime();
+        $min_allowed->modify('+24 hours');
+        
+        if ($selected_datetime < $min_allowed) {
+            $error_msg = class_exists('MET_Translations') ? MET_Translations::t('datetime_error_24h') : '❌ Las reservas deben hacerse con al menos 24 horas de antelación.';
+            return array(
+                'valid' => false,
+                'error' => $error_msg
+            );
+        }
         
         return array(
             'valid' => true,
